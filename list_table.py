@@ -7,5 +7,13 @@ def list_table(url):
     html = urlopen(url).read()
     soup = BeautifulSoup(html, "html.parser")
 
-    for child in soup.select('table'):
+    table = soup.find('table',{'id':'giftList'})
 
+    if table is not None:
+        for child in table.children:
+            print(child.get_text())
+    else:
+        print("No table")
+
+
+list_table("http://www.pythonscraping.com/pages/page3.html")
