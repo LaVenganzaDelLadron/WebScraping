@@ -9,8 +9,16 @@ def list_table(url):
 
     table = soup.find('table',{'id':'giftList'})
 
+    print("===================CHILDREN===================")
     if table is not None:
         for child in table.children:
+            print(child.get_text())
+    else:
+        print("No table")
+
+    print("===================NEXT SIBLINGS===================")
+    if table is not None:
+        for child in table.tr.next_siblings:
             print(child.get_text())
     else:
         print("No table")
